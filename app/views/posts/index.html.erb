@@ -1,0 +1,11 @@
+<% if @result %>
+  <h2>あなたの診断スコアは <%= @result %> です。</h2>
+<% end %>
+
+<% @posts.each do |t| %>
+  <% if t.number.to_s.split(',').include?(@result.to_s) %>
+    <div class="tweet">
+      あなたは<%= t.content %>です。
+    </div>
+  <% end %>
+<% end %>
